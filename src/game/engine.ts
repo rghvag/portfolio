@@ -81,7 +81,7 @@ export class Game {
     this.stars.resize(this.w, this.h);
     this.radius = Math.max(10, Math.min(16, this.h * 0.02));
     if (this.state === "ready") {
-      this.orbX = this.w * 0.28;
+      this.orbX = this.w * 0.12;
       this.orbY = this.h * 0.5;
     }
   }
@@ -119,7 +119,7 @@ export class Game {
     this.trail = [];
     this.spawnTimer = 0;
     this.score = 0;
-    this.orbX = this.w * 0.28;
+    this.orbX = this.w * 0.12;
     this.orbY = this.h * 0.5;
     this.vy = 0;
     this.cb.onScore(0);

@@ -11,6 +11,7 @@
   --accent-2-glow: rgba(167, 139, 250, 0.4);
   --tag-bg: rgba(250, 204, 21, 0.07);
   --tag-border: rgba(250, 204, 21, 0.22);
+  --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
   --radius: 16px;
   --maxw: 1060px;
   --mono: "JetBrains Mono", ui-monospace, monospace;
@@ -20,8 +21,8 @@
 [data-theme="light"] {
   --bg: #fffbf5;
   --bg-soft: #fff5ec;
-  --panel: #fffdf9;
-  --border: #f0e6d8;
+  --panel: #ffffff;
+  --border: #e8ddd2;
   --text: #1a1108;
   --muted: #78716c;
   --accent: #e11d48;
@@ -30,6 +31,7 @@
   --accent-2-glow: rgba(147, 51, 234, 0.3);
   --tag-bg: rgba(225, 29, 72, 0.06);
   --tag-border: rgba(225, 29, 72, 0.22);
+  --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
 }
 
 * {
@@ -53,11 +55,11 @@ body {
 a {
   color: var(--accent);
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, opacity 0.2s ease;
 }
 a:hover {
   color: var(--accent);
-  opacity: 0.75;
+  opacity: 0.7;
 }
 
 /* ---------- Game hero ---------- */
@@ -88,7 +90,8 @@ a:hover {
   justify-content: center;
   text-align: center;
   gap: 18px;
-  padding: 24px;
+  /* fix #1/#6: enough padding so orb (left ~10%) never clips centered text */
+  padding: 24px 10% 24px 22%;
   pointer-events: none;
 }
 .hero-overlay.playing {
@@ -166,6 +169,7 @@ a:hover {
   letter-spacing: 0.05em;
 }
 
+/* fix #5: skip intro more visible */
 .skip {
   position: absolute;
   bottom: 22px;
@@ -176,7 +180,8 @@ a:hover {
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  color: var(--muted);
+  color: var(--text);
+  opacity: 0.55;
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
@@ -185,9 +190,11 @@ a:hover {
   border: none;
   cursor: pointer;
   animation: bob 1.8s ease-in-out infinite;
+  transition: opacity 0.2s ease;
 }
 .skip:hover {
   color: var(--accent);
+  opacity: 1;
 }
 .skip svg {
   width: 20px;
@@ -213,17 +220,24 @@ main {
   background: var(--bg);
 }
 
+/* fix #4: subtle divider between sections */
 .section {
   max-width: var(--maxw);
   margin: 0 auto;
   padding: 88px 24px;
+  border-top: 1px solid var(--border);
+}
+.section:first-child {
+  border-top: none;
 }
 
+/* fix #3: section labels more visible */
 .section-label {
   font-family: var(--mono);
   color: var(--accent);
-  font-size: 0.8rem;
-  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   margin: 0 0 10px;
 }
@@ -268,6 +282,7 @@ main {
   gap: 18px;
 }
 
+/* fix #7: cards have depth, especially in light mode */
 .card {
   background: linear-gradient(180deg, var(--panel), var(--bg-soft));
   border: 1px solid var(--border);
@@ -276,12 +291,13 @@ main {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  box-shadow: var(--card-shadow);
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .card:hover {
   transform: translateY(-4px);
   border-color: var(--accent);
-  box-shadow: 0 12px 40px -18px var(--accent-glow);
+  box-shadow: 0 12px 40px -10px var(--accent-glow);
 }
 .card h3 {
   margin: 0;
@@ -327,10 +343,11 @@ main {
   margin: 0 0 12px;
   font-size: 0.95rem;
 }
+/* fix #2: skill tags use accent tint, not flat panel */
 .skill-group .tags .tag {
   color: var(--text);
-  border-color: var(--border);
-  background: var(--panel);
+  background: color-mix(in srgb, var(--accent) 6%, var(--panel));
+  border-color: color-mix(in srgb, var(--accent) 18%, var(--border));
 }
 
 /* Experience */
@@ -391,9 +408,10 @@ main {
 .contact {
   text-align: center;
 }
+/* fix #9: email not too oversized */
 .contact .email {
   font-family: var(--mono);
-  font-size: clamp(1.1rem, 3.5vw, 1.8rem);
+  font-size: clamp(1rem, 2.2vw, 1.3rem);
   display: inline-block;
   margin: 8px 0 22px;
 }
@@ -405,33 +423,37 @@ main {
   font-size: 0.9rem;
 }
 
+/* fix #10: footer has weight */
 footer {
   text-align: center;
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.75rem;
-  padding: 40px 24px 60px;
-  border-top: 1px solid var(--border);
+  padding: 48px 24px 72px;
+  border-top: 2px solid var(--border);
+  background: color-mix(in srgb, var(--accent) 3%, var(--bg));
 }
 
-/* Theme toggle */
+/* fix #8: theme toggle cleaner, less cramped */
 .theme-toggle {
   position: fixed;
-  top: 16px;
-  right: 16px;
+  top: 20px;
+  right: 20px;
   z-index: 100;
-  background: var(--panel);
+  background: color-mix(in srgb, var(--panel) 90%, transparent);
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 8px 14px;
+  padding: 9px 16px;
   font-family: var(--mono);
   font-size: 0.78rem;
-  color: var(--muted);
+  color: var(--text);
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
+  backdrop-filter: blur(8px);
   transition: color 0.2s, border-color 0.2s, background 0.2s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 .theme-toggle:hover {
   color: var(--accent);
@@ -457,4 +479,5 @@ footer {
 
 @media (max-width: 600px) {
   .section { padding: 64px 20px; }
+  .hero-overlay { padding: 24px 8% 24px 18%; }
 }
