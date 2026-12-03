@@ -46,7 +46,7 @@ export class Starfield {
       const a = 0.4 + Math.sin(s.twinkle) * 0.3;
       ctx.globalAlpha = Math.max(0.1, a);
       ctx.fillStyle = light
-        ? (s.r > 1.2 ? "#7c3aed" : "#9ca3af")
+        ? (s.r > 1.2 ? "#e11d48" : "#e8d5c4")
         : (s.r > 1.2 ? "#fde68a" : "#cfd6e6");
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);

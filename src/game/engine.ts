@@ -235,8 +235,8 @@ export class Game {
     const light = this.isLight;
     const g = ctx.createLinearGradient(0, 0, 0, this.h);
     if (light) {
-      g.addColorStop(0, "#dde3f5");
-      g.addColorStop(1, "#eaecf5");
+      g.addColorStop(0, "#fff5ec");
+      g.addColorStop(1, "#fffbf5");
     } else {
       g.addColorStop(0, "#07080d");
       g.addColorStop(1, "#0d0f1b");
@@ -256,13 +256,13 @@ export class Game {
     const topH = p.gapY - p.gap / 2;
     const botY = p.gapY + p.gap / 2;
     ctx.save();
-    ctx.shadowColor = light ? "rgba(124,58,237,0.3)" : "rgba(167,139,250,0.5)";
+    ctx.shadowColor = light ? "rgba(30,30,46,0.4)" : "rgba(167,139,250,0.5)";
     ctx.shadowBlur = 16;
     const grad = ctx.createLinearGradient(p.x, 0, p.x + this.pipeW, 0);
     if (light) {
-      grad.addColorStop(0, "#c7cde8");
-      grad.addColorStop(0.5, "#d8ddf0");
-      grad.addColorStop(1, "#c7cde8");
+      grad.addColorStop(0, "#1e1e2e");
+      grad.addColorStop(0.5, "#2a2a3e");
+      grad.addColorStop(1, "#1e1e2e");
     } else {
       grad.addColorStop(0, "#151a2e");
       grad.addColorStop(0.5, "#232a46");
@@ -274,7 +274,7 @@ export class Game {
     this.roundRect(ctx, p.x, botY, this.pipeW, this.h - botY + 20, 8);
     ctx.fill();
     ctx.shadowBlur = 0;
-    ctx.strokeStyle = light ? "#7c3aed" : "#a78bfa";
+    ctx.strokeStyle = light ? "#a78bfa" : "#a78bfa";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(p.x, topH);
@@ -287,10 +287,10 @@ export class Game {
 
   private drawOrb(ctx: CanvasRenderingContext2D) {
     const light = this.isLight;
-    const orbColor = light ? "#0891b2" : "#facc15";
-    const orbGlow = light ? "rgba(8,145,178,0.9)" : "rgba(250,204,21,0.9)";
-    const orbGlowTransp = light ? "rgba(8,145,178,0)" : "rgba(250,204,21,0)";
-    const orbCenter = light ? "#e0f7fa" : "#fefce8";
+    const orbColor = light ? "#e11d48" : "#facc15";
+    const orbGlow = light ? "rgba(225,29,72,0.9)" : "rgba(250,204,21,0.9)";
+    const orbGlowTransp = light ? "rgba(225,29,72,0)" : "rgba(250,204,21,0)";
+    const orbCenter = light ? "#ffe4e6" : "#fefce8";
 
     for (let i = this.trail.length - 1; i >= 0; i--) {
       const t = this.trail[i];
@@ -324,8 +324,8 @@ export class Game {
 
   private drawTags(ctx: CanvasRenderingContext2D) {
     const light = this.isLight;
-    const tagColor = light ? "#7c3aed" : "#a78bfa";
-    const tagGlow = light ? "rgba(124,58,237,0.5)" : "rgba(167,139,250,0.6)";
+    const tagColor = light ? "#e11d48" : "#facc15";
+    const tagGlow = light ? "rgba(225,29,72,0.5)" : "rgba(250,204,21,0.5)";
     ctx.save();
     ctx.font = "600 14px 'JetBrains Mono', monospace";
     ctx.textAlign = "center";
