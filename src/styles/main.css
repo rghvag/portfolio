@@ -5,9 +5,9 @@
   --border: #1d2233;
   --text: #e7eaf3;
   --muted: #8b92a8;
-  --accent: #22d3ee;
+  --accent: #facc15;
   --accent-2: #a78bfa;
-  --accent-glow: rgba(34, 211, 238, 0.45);
+  --accent-glow: rgba(250, 204, 21, 0.45);
   --accent-2-glow: rgba(167, 139, 250, 0.4);
   --radius: 16px;
   --maxw: 1060px;
@@ -119,7 +119,7 @@ a:hover {
   font-family: var(--mono);
   font-weight: 800;
   font-size: 1.6rem;
-  color: #fff;
+  color: var(--accent);
   text-shadow: 0 0 18px var(--accent-glow);
   pointer-events: none;
 }

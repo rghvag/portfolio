@@ -287,14 +287,14 @@ export class Game {
 
   private drawOrb(ctx: CanvasRenderingContext2D) {
     const light = this.isLight;
-    const orbColor = light ? "#0891b2" : "#22d3ee";
-    const orbGlow = light ? "rgba(8,145,178,0.9)" : "rgba(34,211,238,0.9)";
-    const orbGlowTransp = light ? "rgba(8,145,178,0)" : "rgba(34,211,238,0)";
-    const orbCenter = light ? "#e0f7fa" : "#e8fdff";
+    const orbColor = light ? "#0891b2" : "#facc15";
+    const orbGlow = light ? "rgba(8,145,178,0.9)" : "rgba(250,204,21,0.9)";
+    const orbGlowTransp = light ? "rgba(8,145,178,0)" : "rgba(250,204,21,0)";
+    const orbCenter = light ? "#e0f7fa" : "#fefce8";
 
     for (let i = this.trail.length - 1; i >= 0; i--) {
       const t = this.trail[i];
-      const a = (1 - i / this.trail.length) * 0.35;
+      const a = (1 - i / this.trail.length) * 0.4;
       ctx.globalAlpha = a;
       ctx.fillStyle = orbColor;
       ctx.beginPath();

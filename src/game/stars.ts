@@ -47,7 +47,7 @@ export class Starfield {
       ctx.globalAlpha = Math.max(0.1, a);
       ctx.fillStyle = light
         ? (s.r > 1.2 ? "#7c3aed" : "#9ca3af")
-        : (s.r > 1.2 ? "#8be9ff" : "#cfd6e6");
+        : (s.r > 1.2 ? "#fde68a" : "#cfd6e6");
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
       ctx.fill();

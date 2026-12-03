@@ -30,7 +30,8 @@ export interface Education {
 export const profile = {
   name: "Raghav Aggarwal",
   // Punchy hero line.
-  tagline: "I build event-driven backend systems that scale — and stay up when traffic doesn't.",
+  tagline:
+    "I build event-driven backend systems that scale — and stay up when traffic doesn't.",
   // Short descriptor used next to location.
   role: "Backend Engineer · 2+ yrs",
   bio: "Backend developer with 2+ years building Node.js and TypeScript services, REST APIs, and event-driven systems. I work with Kafka, PostgreSQL, Redis, and AWS on authentication, production troubleshooting, and performance optimization — shipping reliable systems that scale across dozens of microservices.",
@@ -51,38 +52,40 @@ export const profile = {
 // basics first, advanced last. Score climbs = skills unlock in the order learned.
 export const milestones: string[] = [
   // Foundations
-  "C",
-  "C++",
-  "OOP",
-  "DSA",
-  "Big-O Notation",
-  "Recursion",
-  "Linked Lists",
-  "Trees & Graphs",
-  "Hash Maps",
+  "C & C++ - Abdul Bari",
+  "OOPs - Aman Dhattarwal",
+  "Arrays - Abdul Bari",
+  "Hashing - Abdul Bari",
+  "String Manipulation",
+  "Recursion - Striver",
+  "Linked Lists - Love Babbar",
+  "Sliding Window - Aditya Verma",
+  "Binary Trees - Striver",
+  "Heap - Aditya Verma",
+  "DP - Striver",
   "Sorting Algorithms",
+  "Graphs - Striver",
+  "Tries - Striver",
   // Web basics
   "HTML & CSS",
   "JavaScript",
   "DOM Manipulation",
-  "ES6+",
   "Async / Await",
   "Promises",
-  "Fetch API",
   // Tooling
   "Git & GitHub",
   "npm / pnpm",
   "Linux CLI",
   "VS Code",
   // Backend
-  "SQL",
   "Node.js",
   "Express.js",
-  "REST APIs",
-  "TypeScript",
-  "Fastify",
-  "Deno",
   "Middleware",
+  "REST APIs",
+  "SQL",
+  "Fastify",
+  "TypeScript",
+  "Deno",
   "Rate Limiting",
   "Idempotency",
   // Auth
@@ -184,7 +187,10 @@ export const projects: Project[] = [
 ];
 
 export const skills: SkillGroup[] = [
-  { label: "Languages", items: ["TypeScript", "JavaScript", "SQL", "C/C++", "Dart"] },
+  {
+    label: "Languages",
+    items: ["TypeScript", "JavaScript", "SQL", "C/C++", "Dart"],
+  },
   {
     label: "Backend, APIs & Security",
     items: [
