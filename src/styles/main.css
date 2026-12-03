@@ -90,8 +90,7 @@ a:hover {
   justify-content: center;
   text-align: center;
   gap: 18px;
-  /* fix #1/#6: enough padding so orb (left ~10%) never clips centered text */
-  padding: 24px 10% 24px 22%;
+  padding: 24px 10%;
   pointer-events: none;
 }
 .hero-overlay.playing {
@@ -479,5 +478,5 @@ footer {
 
 @media (max-width: 600px) {
   .section { padding: 64px 20px; }
-  .hero-overlay { padding: 24px 8% 24px 18%; }
+  .hero-overlay { padding: 24px 8%; }
 }
