@@ -41,10 +41,13 @@ export class Starfield {
   }
 
   draw(ctx: CanvasRenderingContext2D) {
+    const light = document.documentElement.dataset.theme === "light";
     for (const s of this.stars) {
       const a = 0.4 + Math.sin(s.twinkle) * 0.3;
       ctx.globalAlpha = Math.max(0.1, a);
-      ctx.fillStyle = s.r > 1.2 ? "#8be9ff" : "#cfd6e6";
+      ctx.fillStyle = light
+        ? (s.r > 1.2 ? "#7c3aed" : "#9ca3af")
+        : (s.r > 1.2 ? "#8be9ff" : "#cfd6e6");
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
       ctx.fill();

@@ -6,9 +6,17 @@ import type { GameState } from "./game/types";
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
 
+// Theme toggle — persisted in localStorage
+const savedTheme = localStorage.getItem("theme") ?? "dark";
+if (savedTheme === "light") document.documentElement.dataset.theme = "light";
+
 const [first, ...rest] = profile.name.split(" ");
 
 app.innerHTML = `
+  <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+    <span id="theme-icon">${savedTheme === "light" ? "🌙" : "☀️"}</span>
+    <span id="theme-label">${savedTheme === "light" ? "dark" : "light"}</span>
+  </button>
   <section class="hero">
     <canvas id="game-canvas"></canvas>
     <div class="hud" id="hud" hidden>0</div>
@@ -95,6 +103,25 @@ window.addEventListener("keydown", (e) => {
 
 skipBtn.addEventListener("click", () => {
   document.querySelector("#about")?.scrollIntoView({ behavior: "smooth" });
+});
+
+// Theme toggle
+const themeToggle = document.querySelector<HTMLButtonElement>("#theme-toggle")!;
+const themeIcon = document.querySelector<HTMLSpanElement>("#theme-icon")!;
+const themeLabel = document.querySelector<HTMLSpanElement>("#theme-label")!;
+themeToggle.addEventListener("click", () => {
+  const isLight = document.documentElement.dataset.theme === "light";
+  if (isLight) {
+    delete document.documentElement.dataset.theme;
+    themeIcon.textContent = "☀️";
+    themeLabel.textContent = "light";
+    localStorage.setItem("theme", "dark");
+  } else {
+    document.documentElement.dataset.theme = "light";
+    themeIcon.textContent = "🌙";
+    themeLabel.textContent = "dark";
+    localStorage.setItem("theme", "light");
+  }
 });
 
 // ---- scroll reveal ----

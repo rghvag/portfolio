@@ -225,13 +225,22 @@ export class Game {
     return o.y < topH || o.y + o.h > botY;
   }
 
+  private get isLight() {
+    return document.documentElement.dataset.theme === "light";
+  }
+
   // ---- render ----
   private render() {
     const ctx = this.ctx;
-    // background gradient
+    const light = this.isLight;
     const g = ctx.createLinearGradient(0, 0, 0, this.h);
-    g.addColorStop(0, "#07080d");
-    g.addColorStop(1, "#0d0f1b");
+    if (light) {
+      g.addColorStop(0, "#dde3f5");
+      g.addColorStop(1, "#eaecf5");
+    } else {
+      g.addColorStop(0, "#07080d");
+      g.addColorStop(1, "#0d0f1b");
+    }
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, this.w, this.h);
 
@@ -243,23 +252,29 @@ export class Game {
   }
 
   private drawPipe(ctx: CanvasRenderingContext2D, p: Pipe) {
+    const light = this.isLight;
     const topH = p.gapY - p.gap / 2;
     const botY = p.gapY + p.gap / 2;
     ctx.save();
-    ctx.shadowColor = "rgba(167,139,250,0.5)";
+    ctx.shadowColor = light ? "rgba(124,58,237,0.3)" : "rgba(167,139,250,0.5)";
     ctx.shadowBlur = 16;
     const grad = ctx.createLinearGradient(p.x, 0, p.x + this.pipeW, 0);
-    grad.addColorStop(0, "#151a2e");
-    grad.addColorStop(0.5, "#232a46");
-    grad.addColorStop(1, "#151a2e");
+    if (light) {
+      grad.addColorStop(0, "#c7cde8");
+      grad.addColorStop(0.5, "#d8ddf0");
+      grad.addColorStop(1, "#c7cde8");
+    } else {
+      grad.addColorStop(0, "#151a2e");
+      grad.addColorStop(0.5, "#232a46");
+      grad.addColorStop(1, "#151a2e");
+    }
     ctx.fillStyle = grad;
     this.roundRect(ctx, p.x, -20, this.pipeW, topH + 20, 8);
     ctx.fill();
     this.roundRect(ctx, p.x, botY, this.pipeW, this.h - botY + 20, 8);
     ctx.fill();
-    // neon edge at the gap
     ctx.shadowBlur = 0;
-    ctx.strokeStyle = "#a78bfa";
+    ctx.strokeStyle = light ? "#7c3aed" : "#a78bfa";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(p.x, topH);
@@ -271,39 +286,36 @@ export class Game {
   }
 
   private drawOrb(ctx: CanvasRenderingContext2D) {
-    // trail
+    const light = this.isLight;
+    const orbColor = light ? "#0891b2" : "#22d3ee";
+    const orbGlow = light ? "rgba(8,145,178,0.9)" : "rgba(34,211,238,0.9)";
+    const orbGlowTransp = light ? "rgba(8,145,178,0)" : "rgba(34,211,238,0)";
+    const orbCenter = light ? "#e0f7fa" : "#e8fdff";
+
     for (let i = this.trail.length - 1; i >= 0; i--) {
       const t = this.trail[i];
       const a = (1 - i / this.trail.length) * 0.35;
       ctx.globalAlpha = a;
-      ctx.fillStyle = "#22d3ee";
+      ctx.fillStyle = orbColor;
       ctx.beginPath();
       ctx.arc(t.x, t.y, this.radius * (1 - i / this.trail.length), 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.globalAlpha = 1;
 
-    // glow orb
     ctx.save();
-    const grd = ctx.createRadialGradient(
-      this.orbX,
-      this.orbY,
-      1,
-      this.orbX,
-      this.orbY,
-      this.radius * 2,
-    );
-    grd.addColorStop(0, "#e8fdff");
-    grd.addColorStop(0.4, "#22d3ee");
-    grd.addColorStop(1, "rgba(34,211,238,0)");
+    const grd = ctx.createRadialGradient(this.orbX, this.orbY, 1, this.orbX, this.orbY, this.radius * 2);
+    grd.addColorStop(0, orbCenter);
+    grd.addColorStop(0.4, orbColor);
+    grd.addColorStop(1, orbGlowTransp);
     ctx.fillStyle = grd;
     ctx.beginPath();
     ctx.arc(this.orbX, this.orbY, this.radius * 2, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.shadowColor = "rgba(34,211,238,0.9)";
+    ctx.shadowColor = orbGlow;
     ctx.shadowBlur = 18;
-    ctx.fillStyle = "#eafdff";
+    ctx.fillStyle = orbCenter;
     ctx.beginPath();
     ctx.arc(this.orbX, this.orbY, this.radius * 0.6, 0, Math.PI * 2);
     ctx.fill();
@@ -311,13 +323,16 @@ export class Game {
   }
 
   private drawTags(ctx: CanvasRenderingContext2D) {
+    const light = this.isLight;
+    const tagColor = light ? "#7c3aed" : "#a78bfa";
+    const tagGlow = light ? "rgba(124,58,237,0.5)" : "rgba(167,139,250,0.6)";
     ctx.save();
     ctx.font = "600 14px 'JetBrains Mono', monospace";
     ctx.textAlign = "center";
     for (const t of this.tags) {
       ctx.globalAlpha = Math.max(0, Math.min(1, t.life));
-      ctx.fillStyle = "#a78bfa";
-      ctx.shadowColor = "rgba(167,139,250,0.6)";
+      ctx.fillStyle = tagColor;
+      ctx.shadowColor = tagGlow;
       ctx.shadowBlur = 10;
       ctx.fillText(t.text, t.x, t.y - this.radius - 10);
     }

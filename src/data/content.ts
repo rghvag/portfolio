@@ -50,31 +50,92 @@ export const profile = {
 // Floating tags revealed as you clear pipes — a progressive learning journey,
 // basics first, advanced last. Score climbs = skills unlock in the order learned.
 export const milestones: string[] = [
+  // Foundations
   "C",
   "C++",
   "OOP",
   "DSA",
+  "Big-O Notation",
+  "Recursion",
+  "Linked Lists",
+  "Trees & Graphs",
+  "Hash Maps",
+  "Sorting Algorithms",
+  // Web basics
   "HTML & CSS",
   "JavaScript",
+  "DOM Manipulation",
+  "ES6+",
+  "Async / Await",
+  "Promises",
+  "Fetch API",
+  // Tooling
   "Git & GitHub",
+  "npm / pnpm",
+  "Linux CLI",
+  "VS Code",
+  // Backend
   "SQL",
   "Node.js",
   "Express.js",
   "REST APIs",
   "TypeScript",
+  "Fastify",
+  "Deno",
+  "Middleware",
+  "Rate Limiting",
+  "Idempotency",
+  // Auth
+  "Authentication (JWT)",
+  "OAuth 2.0",
+  "RBAC",
+  "Session Management",
+  // Databases
   "PostgreSQL",
   "MongoDB",
   "Redis",
-  "Authentication (JWT / OAuth)",
+  "MySQL",
+  "ClickHouse",
+  "Elasticsearch",
+  "Database Indexing",
+  "Transactions & ACID",
+  // Real-time
   "WebSockets",
-  "Docker",
+  "Socket.io",
+  "WebRTC",
+  // Queues & Messaging
+  "BullMQ",
+  "Redis Pub/Sub",
   "Apache Kafka",
+  "Dead Letter Queues",
+  "Message Batching",
+  // Architecture
   "Event-Driven Architecture",
   "Microservices",
+  "Hexagonal Architecture",
+  "Design Patterns",
   "System Design",
   "Distributed Systems",
+  "CQRS",
+  "Saga Pattern",
+  // DevOps & Cloud
+  "Docker",
   "Kubernetes",
-  "AWS",
+  "CI/CD",
+  "AWS (EC2, S3, RDS)",
+  "pnpm Monorepos",
+  // Observability
+  "Grafana",
+  "Kibana",
+  "New Relic",
+  "OpenTelemetry",
+  "Structured Logging",
+  // Mobile
+  "Flutter",
+  "Dart",
+  // State machines
+  "XState",
+  "Finite State Machines",
 ];
 
 export const projects: Project[] = [
